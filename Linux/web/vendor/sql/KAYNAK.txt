@@ -1,0 +1,6 @@
+SQLite 3.54.1 — WebAssembly, @sqlite.org/sqlite-wasm@3.54.1-build1.
+Kaynak: https://github.com/sqlite/sqlite-wasm
+SQLite kaynak kimliği ve lisans bildirimleri index.mjs dosyasının başındadır.
+JavaScript paket lisansı: LICENSE.
+Her çalıştırmada yeni bir bellek içi SQLite veritabanı açılır. pi_model() ve
+pi_ram_gb() seçilen kart profiline erişir. SQL'in standart girdi akışı yoktur.

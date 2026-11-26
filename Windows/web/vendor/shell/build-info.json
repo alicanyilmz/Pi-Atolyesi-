@@ -1,0 +1,13 @@
+{
+  "version": "0.22.0",
+  "sourceRevision": "eef059487b8cf77222eb7459ab01c6fa82ffa560",
+  "sourceDirty": false,
+  "profile": "wasm-release",
+  "features": [
+    "terminal"
+  ],
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "wasmBindgen": "wasm-bindgen 0.2.128",
+  "wasmOpt": "wasm-opt version 125 (version_125)",
+  "wasmSha256": "8efd42d0fa0f1f22a5c319468efefc1e98db5fefea58cdf4a858e42ad067fd46"
+}

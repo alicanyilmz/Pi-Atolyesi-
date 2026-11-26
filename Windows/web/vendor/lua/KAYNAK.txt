@@ -1,0 +1,5 @@
+Wasmoon 1.16.0, Lua 5.4 WebAssembly. Paket: wasmoon@1.16.0.
+Kaynak: https://github.com/ceifa/wasmoon
+Wasmoon lisansı: LICENSE. Lua lisansı: LICENSE-Lua.txt.
+Her çalıştırma geçici bir dosya sistemi kullanır. Standart girdi ve çıktılar,
+Lua dosya tanıtıcılarına bağlanır. PI_MODEL ve PI_RAM_GB profil değerleridir.

@@ -1,0 +1,732 @@
+{
+  "python": {
+    "name": "Python",
+    "file": "main.py",
+    "packages": [],
+    "build": null,
+    "run": [
+      "python3",
+      "-u",
+      "{file}"
+    ],
+    "sample": "from pi_profile import model, ram_gb\n\nprint(f\"Kart: {model}\")\nprint(f\"Bellek: {ram_gb} GB\")\n",
+    "web": true
+  },
+  "bash": {
+    "name": "Bash",
+    "file": "main.sh",
+    "packages": [],
+    "build": null,
+    "run": [
+      "bash",
+      "{file}"
+    ],
+    "sample": "printf 'Kart: %s\\n' \"$PI_MODEL\"\nprintf 'Bellek: %s GB\\n' \"$PI_RAM_GB\"\n",
+    "web": true
+  },
+  "javascript": {
+    "name": "JavaScript",
+    "file": "main.js",
+    "packages": [
+      "nodejs"
+    ],
+    "build": null,
+    "run": [
+      "node",
+      "{file}"
+    ],
+    "sample": "const adimlar = [1, 2, 3];\nfor (const adim of adimlar) {\n  console.log(\"Test \" + adim);\n}\n",
+    "web": true
+  },
+  "sql": {
+    "name": "SQL (SQLite)",
+    "file": "main.sql",
+    "packages": [
+      "sqlite3"
+    ],
+    "build": null,
+    "run": [
+      "sqlite3",
+      "-batch",
+      "-bail",
+      ":memory:",
+      ".read main.sql"
+    ],
+    "sample": "CREATE TABLE testler (ad TEXT, sonuc INTEGER);\nINSERT INTO testler VALUES ('Pi 4', 2), ('Pi 5', 3);\nSELECT ad, sonuc FROM testler ORDER BY ad;\n",
+    "web": true
+  },
+  "lua": {
+    "name": "Lua",
+    "file": "main.lua",
+    "packages": [
+      "lua5.4"
+    ],
+    "build": null,
+    "run": [
+      "lua5.4",
+      "{file}"
+    ],
+    "sample": "for adim = 1, 3 do\n  print(\"Test \" .. adim)\nend\n",
+    "web": true
+  },
+  "c": {
+    "name": "C",
+    "file": "main.c",
+    "packages": [
+      "gcc",
+      "libc6-dev"
+    ],
+    "build": [
+      "gcc",
+      "-std=c17",
+      "-Wall",
+      "{file}",
+      "-o",
+      "{out}",
+      "-lm"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "#include <stdio.h>\n\nint main(void) {\n    puts(\"Merhaba Pi!\");\n    return 0;\n}\n",
+    "web": false
+  },
+  "cpp": {
+    "name": "C++",
+    "file": "main.cpp",
+    "packages": [
+      "g++",
+      "libc6-dev"
+    ],
+    "build": [
+      "g++",
+      "-std=c++20",
+      "-Wall",
+      "{file}",
+      "-o",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "#include <iostream>\n\nint main() {\n    std::cout << \"Merhaba Pi!\" << std::endl;\n}\n",
+    "web": false
+  },
+  "csharp": {
+    "name": "C# (Mono)",
+    "file": "Main.cs",
+    "packages": [
+      "mono-mcs",
+      "mono-runtime"
+    ],
+    "build": [
+      "mcs",
+      "-debug",
+      "-out:main.exe",
+      "{file}"
+    ],
+    "run": [
+      "mono",
+      "main.exe"
+    ],
+    "sample": "using System;\n\nclass Program {\n    static void Main() {\n        Console.WriteLine(\"Merhaba Pi!\");\n    }\n}\n",
+    "web": false
+  },
+  "java": {
+    "name": "Java",
+    "file": "Main.java",
+    "packages": [
+      "default-jdk-headless"
+    ],
+    "build": [
+      "javac",
+      "-encoding",
+      "UTF-8",
+      "-g",
+      "{file}"
+    ],
+    "run": [
+      "java",
+      "-cp",
+      ".",
+      "Main"
+    ],
+    "sample": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Merhaba Pi!\");\n    }\n}\n",
+    "web": false
+  },
+  "typescript": {
+    "name": "TypeScript",
+    "file": "main.ts",
+    "packages": [
+      "node-typescript",
+      "nodejs"
+    ],
+    "build": [
+      "tsc",
+      "--target",
+      "ES2020",
+      "--module",
+      "commonjs",
+      "--sourceMap",
+      "--outDir",
+      ".compiled",
+      "{file}"
+    ],
+    "run": [
+      "node",
+      "--enable-source-maps",
+      ".compiled/main.js"
+    ],
+    "sample": "const test: string = \"Merhaba Pi!\";\nconsole.log(test);\n",
+    "web": false
+  },
+  "go": {
+    "name": "Go",
+    "file": "main.go",
+    "packages": [
+      "golang-go"
+    ],
+    "build": [
+      "go",
+      "build",
+      "-o",
+      "{out}",
+      "{file}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Merhaba Pi!\")\n}\n",
+    "web": false
+  },
+  "rust": {
+    "name": "Rust",
+    "file": "main.rs",
+    "packages": [
+      "rustc",
+      "gcc",
+      "libc6-dev"
+    ],
+    "build": [
+      "rustc",
+      "--edition=2021",
+      "{file}",
+      "-o",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "fn main() {\n    println!(\"Merhaba Pi!\");\n}\n",
+    "web": false
+  },
+  "php": {
+    "name": "PHP",
+    "file": "main.php",
+    "packages": [
+      "php-cli"
+    ],
+    "build": null,
+    "run": [
+      "php",
+      "{file}"
+    ],
+    "sample": "<?php\necho \"Merhaba Pi!\", PHP_EOL;\n",
+    "web": false
+  },
+  "ruby": {
+    "name": "Ruby",
+    "file": "main.rb",
+    "packages": [
+      "ruby"
+    ],
+    "build": null,
+    "run": [
+      "ruby",
+      "{file}"
+    ],
+    "sample": "3.times do |i|\n  puts \"Test #{i + 1}\"\nend\n",
+    "web": false
+  },
+  "swift": {
+    "name": "Swift",
+    "file": "main.swift",
+    "packages": [
+      "swiftlang"
+    ],
+    "build": [
+      "swiftc",
+      "{file}",
+      "-o",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "print(\"Merhaba Pi!\")\n",
+    "web": false
+  },
+  "kotlin": {
+    "name": "Kotlin",
+    "file": "Main.kt",
+    "packages": [
+      "kotlin",
+      "default-jdk-headless"
+    ],
+    "build": [
+      "kotlinc",
+      "{file}",
+      "-include-runtime",
+      "-d",
+      "main.jar"
+    ],
+    "run": [
+      "java",
+      "-jar",
+      "main.jar"
+    ],
+    "sample": "fun main() {\n    println(\"Merhaba Pi!\")\n}\n",
+    "web": false
+  },
+  "perl": {
+    "name": "Perl",
+    "file": "main.pl",
+    "packages": [
+      "perl"
+    ],
+    "build": null,
+    "run": [
+      "perl",
+      "{file}"
+    ],
+    "sample": "use strict;\nuse warnings;\n\nprint \"Merhaba Pi!\\n\";\n",
+    "web": false
+  },
+  "r": {
+    "name": "R",
+    "file": "main.R",
+    "packages": [
+      "r-base-core"
+    ],
+    "build": null,
+    "run": [
+      "Rscript",
+      "--vanilla",
+      "{file}"
+    ],
+    "sample": "olcumler <- c(18, 20, 22)\nprint(mean(olcumler))\n",
+    "web": false
+  },
+  "tcl": {
+    "name": "Tcl",
+    "file": "main.tcl",
+    "packages": [
+      "tcl"
+    ],
+    "build": null,
+    "run": [
+      "tclsh",
+      "{file}"
+    ],
+    "sample": "for {set i 1} {$i <= 3} {incr i} {\n    puts \"Test $i\"\n}\n",
+    "web": false
+  },
+  "awk": {
+    "name": "AWK (GNU awk)",
+    "file": "main.awk",
+    "packages": [
+      "gawk"
+    ],
+    "build": null,
+    "run": [
+      "gawk",
+      "-f",
+      "{file}"
+    ],
+    "sample": "BEGIN {\n    for (i = 1; i <= 3; i++) print \"Test\", i\n}\n",
+    "web": false
+  },
+  "sh": {
+    "name": "POSIX sh (dash)",
+    "file": "main.sh",
+    "packages": [],
+    "build": null,
+    "run": [
+      "dash",
+      "{file}"
+    ],
+    "sample": "for adim in 1 2 3; do\n    printf 'Test %s\\n' \"$adim\"\ndone\n",
+    "web": false
+  },
+  "fortran": {
+    "name": "Fortran",
+    "file": "main.f90",
+    "packages": [
+      "gfortran",
+      "libc6-dev"
+    ],
+    "build": [
+      "gfortran",
+      "{file}",
+      "-o",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "program test\n  implicit none\n  print '(A)', 'Merhaba Pi!'\nend program test\n",
+    "web": false
+  },
+  "pascal": {
+    "name": "Pascal",
+    "file": "main.pas",
+    "packages": [
+      "fp-compiler"
+    ],
+    "build": [
+      "fpc",
+      "-oprogram-pascal",
+      "{file}"
+    ],
+    "run": [
+      "./program-pascal"
+    ],
+    "sample": "program Test;\nbegin\n  WriteLn('Merhaba Pi!');\nend.\n",
+    "web": false
+  },
+  "haskell": {
+    "name": "Haskell",
+    "file": "Main.hs",
+    "packages": [
+      "ghc"
+    ],
+    "build": [
+      "ghc",
+      "-v0",
+      "{file}",
+      "-o",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "main :: IO ()\nmain = putStrLn \"Merhaba Pi!\"\n",
+    "web": false
+  },
+  "scheme": {
+    "name": "Scheme (Guile)",
+    "file": "main.scm",
+    "packages": [
+      "guile-3.0"
+    ],
+    "build": null,
+    "run": [
+      "guile-3.0",
+      "--no-auto-compile",
+      "-s",
+      "{file}"
+    ],
+    "sample": "(display \"Merhaba Pi!\")\n(newline)\n",
+    "web": false
+  },
+  "ocaml": {
+    "name": "OCaml",
+    "file": "main.ml",
+    "packages": [
+      "ocaml-interp"
+    ],
+    "build": null,
+    "run": [
+      "ocaml",
+      "{file}"
+    ],
+    "sample": "let () = print_endline \"Merhaba Pi!\"\n",
+    "web": false
+  },
+  "groovy": {
+    "name": "Groovy",
+    "file": "main.groovy",
+    "packages": [
+      "groovy",
+      "default-jdk-headless"
+    ],
+    "build": null,
+    "run": [
+      "groovy",
+      "{file}"
+    ],
+    "sample": "(1..3).each { adim ->\n    println \"Test ${adim}\"\n}\n",
+    "web": false
+  },
+  "cobol": {
+    "name": "COBOL",
+    "file": "main.cob",
+    "packages": [
+      "gnucobol",
+      "libc6-dev"
+    ],
+    "build": [
+      "cobc",
+      "-free",
+      "-x",
+      "-o",
+      "{out}",
+      "{file}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "identification division.\nprogram-id. test-program.\nprocedure division.\n    display \"Merhaba Pi!\"\n    stop run.\n",
+    "web": false
+  },
+  "asm": {
+    "name": "Assembly (ARM64)",
+    "file": "main.s",
+    "packages": [
+      "gcc",
+      "libc6-dev"
+    ],
+    "build": [
+      "gcc",
+      "{file}",
+      "-o",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": ".section .rodata\nmessage: .asciz \"Merhaba Pi!\"\n.text\n.global main\n.type main, %function\nmain:\n    stp x29, x30, [sp, #-16]!\n    adrp x0, message\n    add x0, x0, :lo12:message\n    bl puts\n    mov w0, #0\n    ldp x29, x30, [sp], #16\n    ret\n.section .note.GNU-stack,\"\",%progbits\n",
+    "web": false
+  },
+  "d": {
+    "name": "D",
+    "file": "main.d",
+    "packages": [
+      "gdc",
+      "libc6-dev"
+    ],
+    "build": [
+      "gdc",
+      "{file}",
+      "-o",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "import std.stdio;\n\nvoid main() {\n    writeln(\"Merhaba Pi!\");\n}\n",
+    "web": false
+  },
+  "erlang": {
+    "name": "Erlang",
+    "file": "main.escript",
+    "packages": [
+      "erlang-base"
+    ],
+    "build": null,
+    "run": [
+      "escript",
+      "{file}"
+    ],
+    "sample": "#!/usr/bin/env escript\nmain(_) ->\n    io:format(\"Merhaba Pi!~n\").\n",
+    "web": false
+  },
+  "elixir": {
+    "name": "Elixir",
+    "file": "main.exs",
+    "packages": [
+      "elixir"
+    ],
+    "build": null,
+    "run": [
+      "elixir",
+      "{file}"
+    ],
+    "sample": "Enum.each(1..3, fn adim -> IO.puts(\"Test #{adim}\") end)\n",
+    "web": false
+  },
+  "prolog": {
+    "name": "Prolog (SWI)",
+    "file": "main.pl",
+    "packages": [
+      "swi-prolog-nox"
+    ],
+    "build": null,
+    "run": [
+      "swipl",
+      "--on-error=halt",
+      "-q",
+      "-f",
+      "none",
+      "-s",
+      "{file}",
+      "-t",
+      "halt"
+    ],
+    "sample": ":- initialization(main, main).\nmain :- writeln('Merhaba Pi!').\n",
+    "web": false
+  },
+  "basic": {
+    "name": "BASIC (Yabasic)",
+    "file": "main.yab",
+    "packages": [
+      "yabasic"
+    ],
+    "build": null,
+    "run": [
+      "yabasic",
+      "{file}"
+    ],
+    "sample": "for i = 1 to 3\n  print \"Test \", i\nnext i\nend\n",
+    "web": false
+  },
+  "ada": {
+    "name": "Ada",
+    "file": "main.adb",
+    "packages": [
+      "gnat",
+      "libc6-dev"
+    ],
+    "build": [
+      "gnatmake",
+      "-q",
+      "-o",
+      "{out}",
+      "{file}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "with Ada.Text_IO; use Ada.Text_IO;\nprocedure Main is\nbegin\n   Put_Line (\"Merhaba Pi!\");\nend Main;\n",
+    "web": false
+  },
+  "lisp": {
+    "name": "Common Lisp",
+    "file": "main.lisp",
+    "packages": [
+      "sbcl"
+    ],
+    "build": null,
+    "run": [
+      "sbcl",
+      "--script",
+      "{file}"
+    ],
+    "sample": "(format t \"Merhaba Pi!~%\")\n",
+    "web": false
+  },
+  "clojure": {
+    "name": "Clojure",
+    "file": "main.clj",
+    "packages": [
+      "clojure"
+    ],
+    "build": null,
+    "run": [
+      "clojure1.12",
+      "{file}"
+    ],
+    "sample": "(doseq [adim (range 1 4)]\n  (println \"Test\" adim))\n",
+    "web": false
+  },
+  "racket": {
+    "name": "Racket",
+    "file": "main.rkt",
+    "packages": [
+      "racket"
+    ],
+    "build": null,
+    "run": [
+      "racket",
+      "{file}"
+    ],
+    "sample": "#lang racket\n(displayln \"Merhaba Pi!\")\n",
+    "web": false
+  },
+  "vala": {
+    "name": "Vala",
+    "file": "main.vala",
+    "packages": [
+      "valac",
+      "gcc",
+      "libc6-dev",
+      "pkgconf"
+    ],
+    "build": [
+      "valac",
+      "{file}",
+      "-o",
+      "{out}"
+    ],
+    "run": [
+      "{out}"
+    ],
+    "sample": "void main () {\n    stdout.printf (\"Merhaba Pi!\\n\");\n}\n",
+    "web": false
+  },
+  "octave": {
+    "name": "GNU Octave",
+    "file": "main.m",
+    "packages": [
+      "octave"
+    ],
+    "build": null,
+    "run": [
+      "octave-cli",
+      "--quiet",
+      "--no-init-file",
+      "{file}"
+    ],
+    "sample": "olcumler = [18, 20, 22];\ndisp(mean(olcumler));\n",
+    "web": false
+  },
+  "rexx": {
+    "name": "REXX",
+    "file": "main.rexx",
+    "packages": [
+      "regina-rexx"
+    ],
+    "build": null,
+    "run": [
+      "regina",
+      "./{file}"
+    ],
+    "sample": "/* REXX */\nsay 'Merhaba Pi!'\n",
+    "web": false
+  },
+  "verilog": {
+    "name": "Verilog",
+    "file": "main.v",
+    "packages": [
+      "iverilog"
+    ],
+    "build": [
+      "iverilog",
+      "-g2012",
+      "-o",
+      "program.vvp",
+      "{file}"
+    ],
+    "run": [
+      "vvp",
+      "program.vvp"
+    ],
+    "sample": "module test;\n  initial begin\n    $display(\"Merhaba Pi!\");\n    $finish;\n  end\nendmodule\n",
+    "web": false
+  },
+  "bc": {
+    "name": "bc",
+    "file": "main.bc",
+    "packages": [
+      "bc"
+    ],
+    "build": null,
+    "run": [
+      "bc",
+      "-q",
+      "{file}"
+    ],
+    "sample": "for (i = 1; i <= 3; i++) i * i\nquit\n",
+    "web": false
+  }
+}

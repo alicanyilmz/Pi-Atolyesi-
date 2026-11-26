@@ -1,0 +1,4 @@
+{
+  "4": {"name":"Raspberry Pi 4 Model B","short":"Raspberry Pi 4","soc":"BCM2711","core":"Cortex-A72","cpu":"cortex-a72","ghz":"1,8 GHz","memory":"LPDDR4","ram":[1,2,3,4,8],"source":"https://www.raspberrypi.com/products/raspberry-pi-4-model-b/specifications/"},
+  "5": {"name":"Raspberry Pi 5","short":"Raspberry Pi 5","soc":"BCM2712","core":"Cortex-A76","cpu":"cortex-a76","ghz":"2,4 GHz","memory":"LPDDR4X","ram":[1,2,4,8,16],"source":"https://www.raspberrypi.com/products/raspberry-pi-5/"}
+}

@@ -1,0 +1,13 @@
+Tarayıcıdaki Bash uyumlu yorumlayıcı: Bashkit 0.22.0 (WebAssembly, MIT).
+Paket: @everruns/bashkit-wasm, temel dağıtım.
+Kaynak: https://github.com/everruns/bashkit/tree/eef059487b8cf77222eb7459ab01c6fa82ffa560
+Paket bilgisi: build-info.json. Lisans: LICENSE.
+Çevrimdışı çalışması için yorumlayıcı ve WebAssembly dosyaları pakete eklenmiştir.
+
+Tarayıcı, her çalıştırmada boş bir sanal dosya sistemi açar.
+PI_MODEL ve PI_RAM_GB seçilen cihaz profilini bildirir. Fiziksel kartın
+RAM miktarını ayırmaz. Yorumlayıcı 64 MiB bellek sınırıyla çalışır.
+ARM64 sistem programları ve fiziksel kartın aygıtları bu modun dışındadır.
+Standart girdi kod.sh dosyasına yönlendirilir. Yorumlayıcının kod.sh için
+bildirdiği satır numarası editöre aktarılır. Bazı komutlar hata durumunda
+yalnızca bir çıkış kodu veya dosya adı döndürür.

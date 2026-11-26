@@ -1,0 +1,16 @@
+Pyodide 0.27.7 · CPython 3.12.7 · WebAssembly / Emscripten 3.1.58
+
+pyodide.js, pyodide.asm.js, pyodide.asm.wasm, pyodide-lock.json ve
+python_stdlib.zip dosyaları resmî pyodide@0.27.7 npm paketinden alınmıştır.
+Paketin npm bütünlük değeri:
+sha512-RUSVJlhQdfWfgO9hVHCiXoG+nVZQRS5D9FzgpLJ/VcgGBLSAKoPL8kTiOikxbHQm1kRISeWUBdulEgO26qpSRA==
+
+Pyodide kaynak kodu: https://github.com/pyodide/pyodide/tree/0.27.7
+Pyodide lisansı: LICENSE-Pyodide.txt
+CPython kaynak kodu: https://github.com/python/cpython/tree/v3.12.7
+CPython lisansı: LICENSE-Python.txt
+
+Tarayıcıdaki Python çekirdeği ve pakete dahil standart modüller çevrimdışı
+kullanılabilir. Ek modüller, Linux hizmetleri ve kart çevre birimleri ayrı
+çalışma ortamları gerektirebilir. pi_profile modülü ve PI_MODEL / PI_RAM_GB
+değişkenleri editörde seçilen kart profilini açıkça bildirir.
